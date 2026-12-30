@@ -53,9 +53,8 @@ summary:hover { text-decoration: underline; }
 .curve-content h3 { font-size: 28px; line-height: 32px; font-weight: 400; margin-bottom: 16px; }
 .curve-content p + p { margin-top: 16px; }
 .curve-study { margin: 20px 0; border: 1px solid #e5e5e5; }
-#cassini-study { display: block; width: 100%; height: auto; }
+#linear-study { display: block; width: 100%; height: auto; }
 #curve-paths path { fill: none; stroke: #161616; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
-.foci { fill: #9a9a9a; }
 .curve-presets { display: flex; justify-content: center; gap: 16px; padding: 0 16px; }
 .curve-presets button { background: #fff; border: 1px solid #bbb; padding: 8px 18px; min-height: 44px; }
 .curve-presets button[aria-pressed="true"] { background: #151515; border-color: #151515; color: #fff; }
