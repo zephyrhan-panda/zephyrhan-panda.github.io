@@ -16,14 +16,15 @@ Open http://127.0.0.1:8000/.
 
 - `index.html`: content and links.
 - `style.css`: typography, layout and responsive styles.
-- `site.mjs`: artwork viewer and the linear-system study.
+- `site.mjs`: artwork viewer and the Cassini-oval study.
 - `navigation.mjs`: fixed section navigation.
 - `portfolio.mjs` and `cleaning/`: interactive cleaning demonstration.
-- `scripts/generate_linear_flow.py`: reproduce the cover SVG and favicon with Python's standard library.
+- `scripts/generate_cassini.py`: reproduce the cover SVG and favicon with Python's standard library.
 
 GitHub Pages publishes the root of `main`. `.nojekyll` keeps the static files unchanged.
 
 ## Cover mathematics
 
-The curves are trajectories of `x′ = Ax`, with `A = [[0.3, -2.5], [0.5, -0.7]]`.
-The eigenvalues are `-0.2 ± i`. The solution functions form a two-dimensional linear space; the individual curved trajectories are not vector subspaces of the plane.
+The cover is an original family of Cassini ovals: curves whose product of distances to two fixed centres is constant. As the parameter changes, two loops meet at a lemniscate and merge into one loop.
+
+The artwork fills the first screen. Soft local white fades keep the fixed navigation and name readable without a blank vertical strip.

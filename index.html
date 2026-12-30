@@ -26,7 +26,7 @@
   </header>
   <main>
     <section class="hero" id="home" aria-labelledby="name">
-      <img class="hero-lines" src="./assets/linear-flow.svg" alt="" fetchpriority="high" width="1440" height="900">
+      <img class="hero-lines" src="./assets/cassini-field.svg" alt="" fetchpriority="high" width="1440" height="900">
       <div class="hero-inner">
         <div class="identity">
           <h1 id="name">Fang<br>Han</h1>
@@ -64,18 +64,19 @@
       <details class="reading-width curve-details" id="the-lines">
         <summary>About the lines</summary>
         <div class="curve-content">
-          <h3>A space of solutions.</h3>
-          <p>The cover shows trajectories of a two-dimensional linear system, x′(t) = Ax(t). Each starting point gives a different path. The solutions form a linear space: adding two solutions, or scaling one, gives another solution.</p>
-          <p>The study below shows two basis solutions and their sum.</p>
+          <h3>Two centres. A changing connection.</h3>
+          <p>The cover is drawn from Cassini ovals: curves whose points have a constant product of distances to two fixed centres. As the parameter changes, two separate loops meet in an infinity shape and then open into a single loop.</p>
+          <p>I use this transition as a visual motif for Mathematical Tarot: separation, connection, and wholeness.</p>
           <div class="curve-study">
-            <svg id="linear-study" viewBox="0 0 720 300" role="img" aria-labelledby="curve-accessible-title"><title id="curve-accessible-title">Two basis solutions of a linear system and their sum</title><g id="curve-paths"></g></svg>
-            <div class="curve-presets" role="group" aria-label="Highlight a solution">
-              <button type="button" data-curve="first" aria-pressed="false">First basis</button>
-              <button type="button" data-curve="second" aria-pressed="false">Second basis</button>
-              <button type="button" data-curve="sum" aria-pressed="true">Their sum</button>
+            <svg id="cassini-study" viewBox="0 0 720 300" role="img" aria-labelledby="curve-accessible-title"><title id="curve-accessible-title">Cassini oval: two loops meeting</title><g id="curve-paths"></g><g class="foci"><circle cx="240" cy="150" r="2.5"/><circle cx="480" cy="150" r="2.5"/></g></svg>
+            <div class="curve-presets" role="group" aria-label="Choose a Cassini curve">
+              <button type="button" data-curve="0.75" aria-pressed="false">Separate</button>
+              <button type="button" data-curve="1" aria-pressed="true">Meet</button>
+              <button type="button" data-curve="1.25" aria-pressed="false">Connect</button>
             </div>
-            <p class="curve-caption" id="curve-caption" aria-live="polite">Adding the two basis solutions gives another solution of the same system.</p>
+            <p class="curve-caption" id="curve-caption" aria-live="polite">The loops meet at the centre: the lemniscate.</p>
           </div>
+          <a class="source-link" href="https://mathworld.wolfram.com/CassiniOvals.html" target="_blank" rel="noopener noreferrer">Read about Cassini ovals</a>
         </div>
       </details>
     </section>

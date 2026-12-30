@@ -1,32 +1,50 @@
 const svgNS = 'http://www.w3.org/2000/svg';
 const pathContainer = document.getElementById('curve-paths');
 const descriptions = {
-  first: 'The first basis solution starts at (2, 0).',
-  second: 'The second basis solution starts at (1, 1).',
-  sum: 'Adding the two basis solutions gives another solution of the same system.'
+  '0.75': 'Two distinct loops, one around each centre.',
+  '1': 'The loops meet at the centre: the lemniscate.',
+  '1.25': 'One continuous loop surrounds both centres.'
 };
-const basisSolutions = { first: [1, 0], second: [0, 1], sum: [1, 1] };
 
-// A = [[0.3, -2.5], [0.5, -0.7]] = S B S⁻¹,
-// S = [[2, 1], [0, 1]], B = [[-0.2, -1], [1, -0.2]].
-function linearTrajectory(a, b) {
-  return Array.from({ length: 601 }, (_, i) => {
-    const t = 10 * i / 600;
-    const decay = Math.exp(-t / 5);
-    const u = decay * (a * Math.cos(t) - b * Math.sin(t));
-    const v = decay * (a * Math.sin(t) + b * Math.cos(t));
-    return [2 * u + v, v];
-  });
+function cassiniPaths(b) {
+  const segments = [];
+  if (b < 1) {
+    for (const sign of [1, -1]) {
+      const points = [];
+      for (let i = 0; i <= 500; i++) {
+        const t = 2 * Math.PI * i / 500;
+        const real = 1 + b * b * Math.cos(t);
+        const imaginary = b * b * Math.sin(t);
+        const modulus = Math.hypot(real, imaginary);
+        points.push([sign * Math.sqrt((modulus + real) / 2), sign * Math.sign(imaginary) * Math.sqrt(Math.max(0, (modulus - real) / 2))]);
+      }
+      segments.push(points);
+    }
+  } else if (b === 1) {
+    const points = [];
+    for (let i = 0; i <= 600; i++) {
+      const t = 2 * Math.PI * i / 600;
+      const denominator = 1 + Math.sin(t) ** 2;
+      points.push([Math.SQRT2 * Math.cos(t) / denominator, Math.SQRT2 * Math.sin(t) * Math.cos(t) / denominator]);
+    }
+    segments.push(points);
+  } else {
+    const points = [];
+    for (let i = 0; i <= 600; i++) {
+      const theta = 2 * Math.PI * i / 600;
+      const radius = Math.sqrt(Math.cos(2 * theta) + Math.sqrt(b ** 4 - Math.sin(2 * theta) ** 2));
+      points.push([radius * Math.cos(theta), radius * Math.sin(theta)]);
+    }
+    segments.push(points);
+  }
+  return segments;
 }
 
 function drawCurve(value) {
   pathContainer.replaceChildren();
-  // Draw the highlighted solution last so intersections remain legible.
-  const entries = Object.entries(basisSolutions).sort(([left], [right]) => Number(left === value) - Number(right === value));
-  for (const [key, [a, b]] of entries) {
+  for (const points of cassiniPaths(Number(value))) {
     const path = document.createElementNS(svgNS, 'path');
-    path.setAttribute('d', linearTrajectory(a, b).map(([x, y], i) => `${i ? 'L' : 'M'}${(360 + 70 * x).toFixed(2)},${(150 - 70 * y).toFixed(2)}`).join(' '));
-    path.setAttribute('opacity', key === value ? '1' : '0.18');
+    path.setAttribute('d', points.map(([x, y], i) => `${i ? 'L' : 'M'}${(360 + 120 * x).toFixed(2)},${(150 - 120 * y).toFixed(2)}`).join(' ') + ' Z');
     pathContainer.append(path);
   }
   document.getElementById('curve-caption').textContent = descriptions[value];
@@ -34,7 +52,7 @@ function drawCurve(value) {
   document.querySelectorAll('[data-curve]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.curve === value)));
 }
 document.querySelectorAll('[data-curve]').forEach(button => button.addEventListener('click', () => drawCurve(button.dataset.curve)));
-drawCurve('sum');
+drawCurve('1');
 
 const dialog = document.getElementById('artwork-dialog');
 document.querySelectorAll('[data-open-artwork]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
