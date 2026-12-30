@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fang Han — Mathematics and Computer Science at UBC. Mathematical Tarot, machine learning research, and computer vision.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Fang Han · Mathematical Tarot</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./cleaning/demo.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./site.mjs"></script>
+  <script type="module" src="./portfolio.mjs"></script>
+  <script type="module" src="./navigation.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mathematical-tarot">Skip to content</a>
+  <header class="site-header">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu">Menu</button>
+    <nav id="section-menu" aria-label="Page sections">
+      <a href="#mathematical-tarot">Mathematical Tarot</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="name">
+      <img class="hero-lines" src="./assets/cassini-field.svg" alt="" fetchpriority="high" width="1440" height="900">
+      <div class="hero-inner">
+        <div class="identity">
+          <h1 id="name">Fang<br>Han</h1>
+          <p class="subtitle">Mathematics &amp;<br>Computer Science</p>
+          <p class="university">University of British Columbia</p>
+        </div>
+        <div class="hero-project">
+          <span class="eyebrow">An ongoing creative project</span>
+          <a href="#mathematical-tarot">Mathematical Tarot</a>
+        </div>
+        <a class="line-note" href="#the-lines">About the lines</a>
+      </div>
+    </section>
+
+    <section class="section tarot-section" id="mathematical-tarot" aria-labelledby="tarot-title">
+      <div class="reading-width">
+        <p class="eyebrow">Selected project · In development</p>
+        <h2 class="section-title" id="tarot-title">Mathematical Tarot</h2>
+        <p class="subtitle section-subtitle">A meeting of mathematics and symbolism.</p>
+        <div class="prose intro-copy">
+          <p>Mathematical Tarot is a creative project exploring how mathematical ideas can find a visual language in tarot. I begin with the imagery and meanings of the Tarot de Marseille, then use ideas such as direction, dependence, constraint, and possibility to think about the relationships within a card.</p>
+          <p>Mathematics guides the composition. The images leave room for interpretation.</p>
+        </div>
+      </div>
+      <figure class="wands-figure reading-width">
+        <button class="artwork-button" type="button" aria-label="View the Wands studies at full size" data-open-artwork>
+          <img src="./assets/wands-monochrome.png" alt="Three monochrome Wands studies: two Four of Wands compositions with movable rings, followed by a Ten of Wands composition. Crossed staffs, flowers and leaves explore relationships and constraints." width="1569" height="1003" loading="lazy">
+        </button>
+        <figcaption><button type="button" class="text-button" data-open-artwork>View full size</button></figcaption>
+      </figure>
+      <div class="reading-width prose study-note">
+        <h3>Direction, relation, possibility.</h3>
+        <p>These early studies explore how a familiar arrangement can carry different relationships. A change in position or connection can suggest support, dependence, or room to move. The visual language is still developing.</p>
+      </div>
+      <details class="reading-width curve-details" id="the-lines">
+        <summary>About the lines</summary>
+        <div class="curve-content">
+          <h3>Two centres. A changing connection.</h3>
+          <p>The cover is drawn from Cassini ovals: curves whose points have a constant product of distances to two fixed centres. As the parameter changes, two separate loops meet in an infinity shape and then open into a single loop.</p>
+          <p>I use this transition as a visual motif for Mathematical Tarot: separation, connection, and wholeness.</p>
+          <div class="curve-study">
+            <svg id="cassini-study" viewBox="0 0 720 300" role="img" aria-labelledby="curve-accessible-title"><title id="curve-accessible-title">Cassini oval: two loops meeting</title><g id="curve-paths"></g><g class="foci"><circle cx="240" cy="150" r="2.5"/><circle cx="480" cy="150" r="2.5"/></g></svg>
+            <div class="curve-presets" role="group" aria-label="Choose a Cassini curve">
+              <button type="button" data-curve="0.75" aria-pressed="false">Separate</button>
+              <button type="button" data-curve="1" aria-pressed="true">Meet</button>
+              <button type="button" data-curve="1.25" aria-pressed="false">Connect</button>
+            </div>
+            <p class="curve-caption" id="curve-caption" aria-live="polite">The loops meet at the centre: the lemniscate.</p>
+          </div>
+          <a class="source-link" href="https://mathworld.wolfram.com/CassiniOvals.html" target="_blank" rel="noopener noreferrer">Read about Cassini ovals</a>
+        </div>
+      </details>
+    </section>
+
+    <section class="section reading-width" id="research" aria-labelledby="research-title">
+      <h2 class="section-title" id="research-title">Research</h2>
+      <article class="research-article">
+        <h3 class="subtitle">DeployRank</h3>
+        <p class="paper-title">How Much More Evidence Is Needed to Choose a Model?</p>
+        <p class="authors">Ruoyu Zhang, <span class="self-author">Fang Han</span>, Ziming Wang, Huan Zhong, Leonard J. Foster</p>
+        <p class="research-copy">When context identities are missing, exact model rankings can remain uncertain. DeployRank asks how much additional evidence is needed to certify a sufficiently good model choice—and when the released data already suffice.</p>
+        <figure class="project-illustration research-illustration">
+          <img src="./assets/research-rankings.svg" alt="A conceptual plot of three model scores crossing as the possible context changes, illustrating how model rankings can differ." width="760" height="310" loading="lazy">
+        </figure>
+      </article>
+    </section>
+
+    <section class="section reading-width" id="experience" aria-labelledby="experience-title">
+      <h2 class="section-title" id="experience-title">Industrial Experience</h2>
+      <article>
+        <h3 class="subtitle">Cleaning Robot Perception</h3>
+        <p class="meta experience-meta">Sichuan Jiutian Embodied Intelligence · Summer 2026</p>
+        <p class="prose">I was responsible for the cleaning-robot perception project: detecting debris, dirt and water in camera images. The implementation includes a reproducible inference pipeline and a ROS 2 component for publishing detections and annotated images.</p>
+        <div class="links"><a href="https://github.com/zephyrhan-panda/imrpoved-cleaning-robot" target="_blank" rel="noopener noreferrer">Project code</a></div>
+        <figure class="project-illustration cleaning-illustration">
+          <a href="#project-details" aria-label="Open the interactive cleaning simulation"><img src="./assets/cleaning-preview.svg" alt="Black-and-white overhead view from the cleaning demonstration: a robot follows a preset route through a room with debris, dirt and water targets." width="560" height="380" loading="lazy"></a>
+        </figure>
+        <details id="project-details" class="project-details">
+          <summary>Explore the project</summary>
+          <div class="details-body">
+            <div id="cleaning-scene"><p class="scene-fallback" role="status">Loading the illustrative 2D cleaning scene…</p></div>
+            <figure class="detection-figure" id="detection-example">
+              <h4>Detection on a validation image</h4>
+              <a href="./assets/cleaning-detection.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the full-resolution detection example"><img src="./assets/cleaning-detection.jpg" alt="An original detector output with a green predicted bounding box around large debris, labelled bigdirt with confidence 0.96." width="2448" height="2048" loading="lazy"></a>
+              <figcaption>An actual output from the original detector on a validation sample. The green box is a model prediction, not a manual ground-truth annotation.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <section class="section reading-width about-section" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <p class="subtitle">Fang Han</p>
+      <p class="degree">BSc student · Combined Mathematics and Computer Science<br>University of British Columbia</p>
+      <div class="contact-block"><a class="email" href="mailto:fanghan@student.ubc.ca">fanghan@student.ubc.ca</a><div class="links"><a href="https://github.com/zephyrhan-panda" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://openreview.net/profile?id=~Fang_Han4" target="_blank" rel="noopener noreferrer">OpenReview</a></div></div>
+    </section>
+  </main>
+  <footer class="footer reading-width"><span>Fang Han</span><a href="#home">Back to top</a></footer>
+  <dialog id="artwork-dialog" aria-label="Wands visual studies">
+    <div class="dialog-toolbar"><button type="button" class="text-button" id="close-artwork">Close</button></div>
+    <img src="./assets/wands-monochrome.png" alt="Full-size monochrome Wands visual studies, showing two four-wand compositions and one ten-wand composition.">
+  </dialog>
+</body>
+</html>

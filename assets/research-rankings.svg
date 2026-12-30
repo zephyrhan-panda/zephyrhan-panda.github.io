@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+  <title id="title">Ranking ambiguity</title>
+  <desc id="desc">A conceptual, non-empirical illustration. Three hypothetical model scores cross as the possible context changes. The two vertical slices have different rankings.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 35V260H705" stroke="#bcbcbc"/>
+    <path d="M240 42V260M520 42V260" stroke="#ccc" stroke-dasharray="3 6"/>
+    <path d="M70 215 240 156 395 174 520 98 690 65" stroke="#171717" stroke-width="2"/>
+    <path d="M70 82 240 105 395 137 520 160 690 212" stroke="#737373" stroke-width="2" stroke-dasharray="8 5"/>
+    <path d="M70 172 240 195 395 116 520 132 690 103" stroke="#999" stroke-width="2"/>
+  </g>
+  <g fill="#fff" stroke-width="1.8">
+    <g stroke="#171717"><circle cx="240" cy="156" r="4"/><circle cx="520" cy="98" r="4"/></g>
+    <g stroke="#737373"><circle cx="240" cy="105" r="4"/><circle cx="520" cy="160" r="4"/></g>
+    <g stroke="#999"><circle cx="240" cy="195" r="4"/><circle cx="520" cy="132" r="4"/></g>
+  </g>
+</svg>
